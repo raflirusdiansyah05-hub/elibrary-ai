@@ -11,28 +11,28 @@
 - [x] Buat `.env.example` sesuai `techstack.md` Bagian 2.5; pastikan `.env.local` ada di `.gitignore`.
 - [x] Buat project Supabase, jalankan migration 0001–0009, jalankan seed.
 - [x] Generate `types/database.ts`.
-- [ ] Push ke GitHub, hubungkan Vercel, deploy awal.
+- [ ] Push ke GitHub, hubungkan Vercel, deploy awal. *(Push ke GitHub `main` selesai; tinggal hubungkan ke Vercel untuk deploy awal)*
 - **Selesai jika:** aplikasi ter-deploy tanpa error dan terhubung ke Supabase.
 
 ---
 
 ## Fase 1 — Design System & Halaman Publik
-- [ ] Token warna dan font di `globals.css`.
-- [ ] Logo resmi E-Library AI via `logo-design` skill di `public/images/logo.png` (tinggi 32px di Navbar).
-- [ ] Komponen dasar shadcn/ui: Button, Input, Card, Badge, Dialog, Dropdown, Table, Toast, Skeleton.
-- [ ] Landing, Login, Kebijakan Privasi, Syarat Ketentuan.
-- [ ] Uji 360px, 768px, dan 1280px.
+- [x] Token warna dan font di `globals.css`.
+- [x] Logo resmi E-Library AI via `logo-design` skill di `public/images/logo.png` (tinggi 32px di Navbar).
+- [x] Komponen dasar shadcn/ui: Button, Input, Card, Badge, Dialog, Dropdown, Table, Toast, Skeleton.
+- [x] Landing, Login, Kebijakan Privasi, Syarat Ketentuan.
+- [x] Uji 360px, 768px, dan 1280px.
 - **Selesai jika:** halaman publik bisa dinavigasi dan sesuai `design.md`.
 
 ---
 
 ## Fase 2 — SSO & RBAC
-- [ ] `lib/supabase/` (client, server, admin, proxy).
-- [ ] Konfigurasi Google OAuth; matikan provider Email.
-- [ ] Callback SSO, logout, `proxy.ts`, `requireRole`.
-- [ ] Layout navigasi per peran, halaman Profil.
-- [ ] Halaman dan API Pengguna (ubah peran).
-- [ ] Uji pembatasan domain dan matriks akses `techstack.md` Bagian 4.2.
+- [x] `lib/supabase/` (client, server, admin, proxy).
+- [x] Konfigurasi Google OAuth; matikan provider Email.
+- [x] Callback SSO, logout, `proxy.ts`, `requireRole`.
+- [x] Layout navigasi per peran, halaman Profil.
+- [x] Halaman dan API Pengguna (ubah peran).
+- [ ] Uji pembatasan domain dan matriks akses `techstack.md` Bagian 4.2. *(Unit test `requireRole` & `canAccessPath`, redirect `proxy.ts`, dan `401` API lulus; uji login live dengan akun Google Anda siap dijalankan)*
 - **Selesai jika:** ketiga peran bisa masuk dan hanya mengakses halaman miliknya.
 
 ---
