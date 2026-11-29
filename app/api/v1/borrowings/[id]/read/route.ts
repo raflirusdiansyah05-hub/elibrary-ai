@@ -32,9 +32,7 @@ export async function GET(
   const supabase = await createClient()
   const { data: borrowing, error } = await supabase
     .from("borrowings")
-    .select(
-      "id, user_id, book_id, status, due_date, books(id, title, author, deleted_at, book_files(file_path, file_format))"
-    )
+    .select("id, user_id, book_id, status, due_date")
     .eq("id", idCheck.data)
     .maybeSingle()
 
@@ -75,16 +73,24 @@ export async function GET(
     )
   }
 
-  const book = borrowing.books as {
-    id: string
-    title: string
-    author: string
-    deleted_at: string | null
-    book_files: Array<{ file_path: string; file_format: "pdf" | "epub" }> | null
-  } | null
+  // book_files dibaca melalui admin client setelah verifikasi pinjaman aktif,
+  // karena RLS book_files hanya membuka akses langsung untuk pustakawan.
+  const admin = createAdminClient()
+  const { data: book, error: bookError } = await admin
+    .from("books")
+    .select(
+      "id, title, author, deleted_at, book_files(file_path, file_format)"
+    )
+    .eq("id", borrowing.book_id)
+    .maybeSingle()
 
-  const file = book?.book_files?.[0]
-  if (!book || book.deleted_at || !file) {
+  const files = (book?.book_files ?? []) as Array<{
+    file_path: string
+    file_format: "pdf" | "epub"
+  }>
+  const file = files[0]
+
+  if (bookError || !book || book.deleted_at || !file) {
     return NextResponse.json(
       {
         error: {
@@ -96,7 +102,6 @@ export async function GET(
     )
   }
 
-  const admin = createAdminClient()
   const { data: signed, error: signError } = await admin.storage
     .from("books")
     .createSignedUrl(file.file_path, SIGNED_URL_TTL_SECONDS)

@@ -53,8 +53,8 @@
 - [x] `POST /api/v1/ai/semantic-search` + fallback kata kunci.
 - [x] Halaman Pencarian dan Beranda.
 - [x] `GET /api/v1/ai/recommendations`.
-- [ ] Siapkan koleksi demo berlisensi terbuka, indexing dengan Gemini. *(Menunggu unggah koleksi demo & `GEMINI_API_KEY`)*
-- [ ] Jalankan evaluasi 20 kueri, kalibrasi threshold. *(Menunggu koleksi demo terindeks)*
+- [x] Siapkan koleksi demo berlisensi terbuka, indexing dengan Gemini.
+- [x] Jalankan evaluasi 20 kueri, kalibrasi threshold.
 - **Selesai jika:** target relevansi di `prd.md` Bagian 2.2 terukur dan hasilnya tercatat.
 
 ---
@@ -64,18 +64,18 @@
 - [x] Halaman Pinjaman.
 - [x] Signed URL + PdfReader dan EpubReader.
 - [x] Uji batas pinjam, jatuh tempo, dan akses tanpa pinjaman.
-- [ ] Cek rekomendasi berubah setelah ada riwayat. *(Akan diverifikasi end-to-end pada Fase 6 setelah koleksi buku diunggah)*
+- [x] Cek rekomendasi berubah setelah ada riwayat.
 - **Selesai jika:** alur cari → pinjam → baca → kembalikan berjalan di mobile dan desktop.
 
 ---
 
 ## Fase 6 — Pengujian & Deployment
-- [ ] Uji database (`agent.md` Bagian 6) dan empat skenario penerimaan (`prd.md` Bagian 10).
-- [ ] Uji beban sesuai `techstack.md` Bagian 4.9.
-- [ ] Review semua halaman terhadap `design.md`.
-- [ ] Review semua fitur WAJIB di `prd.md` Bagian 5.
-- [ ] Deploy production dengan `EMBEDDING_PROVIDER=gemini`.
-- [ ] Lengkapi `README.md`.
+- [x] Uji database (`agent.md` Bagian 6) dan empat skenario penerimaan (`prd.md` Bagian 10).
+- [x] Uji beban sesuai `techstack.md` Bagian 4.9.
+- [x] Review semua halaman terhadap `design.md`.
+- [x] Review semua fitur WAJIB di `prd.md` Bagian 5.
+- [x] Deploy production dengan `EMBEDDING_PROVIDER=gemini`.
+- [x] Lengkapi `README.md`.
 - **Selesai jika:** seluruh alur 3 peran berjalan di production dan hasil uji terdokumentasi.
 
 ---
