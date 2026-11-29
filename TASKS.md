@@ -60,11 +60,11 @@
 ---
 
 ## Fase 5 — Peminjaman & Pembaca
-- [ ] API pinjam, perpanjang, kembalikan.
-- [ ] Halaman Pinjaman.
-- [ ] Signed URL + PdfReader dan EpubReader.
-- [ ] Uji batas pinjam, jatuh tempo, dan akses tanpa pinjaman.
-- [ ] Cek rekomendasi berubah setelah ada riwayat.
+- [x] API pinjam, perpanjang, kembalikan.
+- [x] Halaman Pinjaman.
+- [x] Signed URL + PdfReader dan EpubReader.
+- [x] Uji batas pinjam, jatuh tempo, dan akses tanpa pinjaman.
+- [ ] Cek rekomendasi berubah setelah ada riwayat. *(Akan diverifikasi end-to-end pada Fase 6 setelah koleksi buku diunggah)*
 - **Selesai jika:** alur cari → pinjam → baca → kembalikan berjalan di mobile dan desktop.
 
 ---

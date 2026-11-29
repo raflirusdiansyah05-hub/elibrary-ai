@@ -96,6 +96,7 @@ async function BookDetailContent({
           <div className="hidden md:block">
             {user.role === "anggota" && (
               <BookBorrowAction
+                bookId={book.id}
                 bookTitle={book.title}
                 activeBorrowingId={activeBorrowingId}
               />
@@ -166,6 +167,7 @@ async function BookDetailContent({
         <div className="fixed inset-x-0 bottom-14 z-20 border-t border-border bg-base p-3 md:hidden">
           {user.role === "anggota" ? (
             <BookBorrowAction
+              bookId={book.id}
               bookTitle={book.title}
               activeBorrowingId={activeBorrowingId}
             />
