@@ -1,5 +1,7 @@
+import { Suspense } from "react"
 import type { Metadata } from "next"
 import { redirect } from "next/navigation"
+import { connection } from "next/server"
 import { Mail, Shield, User } from "lucide-react"
 import { getCurrentUser } from "@/lib/auth/require-role"
 import { ROLE_LABELS } from "@/lib/constants"
@@ -12,13 +14,15 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import { Skeleton } from "@/components/ui/skeleton"
 import { LogoutButton } from "@/components/shared/logout-button"
 
 export const metadata: Metadata = {
   title: "Profil",
 }
 
-export default async function ProfilPage() {
+async function ProfilContent() {
+  await connection()
   const user = await getCurrentUser()
   if (!user) {
     redirect("/login")
@@ -81,5 +85,13 @@ export default async function ProfilPage() {
         </CardFooter>
       </Card>
     </div>
+  )
+}
+
+export default function ProfilPage() {
+  return (
+    <Suspense fallback={<Skeleton className="mx-auto h-72 max-w-xl rounded-xl" />}>
+      <ProfilContent />
+    </Suspense>
   )
 }

@@ -1,3 +1,4 @@
+import { cache } from "react"
 import { NextResponse } from "next/server"
 import {
   ROLE_HOME_PATHS,
@@ -63,41 +64,44 @@ export function canAccessPath(role: UserRole, pathname: string): boolean {
 /**
  * Memverifikasi sesi lewat supabase.auth.getUser() (bukan getSession) dan mengambil
  * profil serta peran pengguna dari tabel public.users.
+ * Dibungkus react cache() agar layout.tsx dan page.tsx berbagi hasil dalam satu request.
  */
-export async function getCurrentUser(): Promise<AuthenticatedUser | null> {
-  const supabase = await createClient()
-  const {
-    data: { user: authUser },
-    error: authError,
-  } = await supabase.auth.getUser()
+export const getCurrentUser = cache(
+  async (): Promise<AuthenticatedUser | null> => {
+    const supabase = await createClient()
+    const {
+      data: { user: authUser },
+      error: authError,
+    } = await supabase.auth.getUser()
 
-  if (authError || !authUser) {
-    return null
+    if (authError || !authUser) {
+      return null
+    }
+
+    const { data: profile, error: profileError } = await supabase
+      .from("users")
+      .select("id, email, full_name, roles(role_name)")
+      .eq("id", authUser.id)
+      .single()
+
+    if (profileError || !profile) {
+      return null
+    }
+
+    const roleRelation = profile.roles as { role_name?: string } | null
+    const roleName = roleRelation?.role_name
+    if (!isValidUserRole(roleName)) {
+      return null
+    }
+
+    return {
+      id: profile.id,
+      email: profile.email,
+      full_name: profile.full_name,
+      role: roleName,
+    }
   }
-
-  const { data: profile, error: profileError } = await supabase
-    .from("users")
-    .select("id, email, full_name, roles(role_name)")
-    .eq("id", authUser.id)
-    .single()
-
-  if (profileError || !profile) {
-    return null
-  }
-
-  const roleRelation = profile.roles as { role_name?: string } | null
-  const roleName = roleRelation?.role_name
-  if (!isValidUserRole(roleName)) {
-    return null
-  }
-
-  return {
-    id: profile.id,
-    email: profile.email,
-    full_name: profile.full_name,
-    role: roleName,
-  }
-}
+)
 
 /**
  * Memastikan request API berasal dari pengguna terautentikasi dengan salah satu peran

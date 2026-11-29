@@ -32,19 +32,19 @@
 - [x] Callback SSO, logout, `proxy.ts`, `requireRole`.
 - [x] Layout navigasi per peran, halaman Profil.
 - [x] Halaman dan API Pengguna (ubah peran).
-- [ ] Uji pembatasan domain dan matriks akses `techstack.md` Bagian 4.2. *(Unit test `requireRole` & `canAccessPath`, redirect `proxy.ts`, dan `401` API lulus; uji login live dengan akun Google Anda siap dijalankan)*
+- [x] Uji pembatasan domain dan matriks akses `techstack.md` Bagian 4.2.
 - **Selesai jika:** ketiga peran bisa masuk dan hanya mengakses halaman miliknya.
 
 ---
 
 ## Fase 3 — Katalog & Indexing AI
-- [ ] CRUD kategori.
-- [ ] FileUploader + `POST /api/v1/catalog/upload`.
-- [ ] Ekstraksi PDF/EPUB dan chunking + unit test.
-- [ ] `lib/ai/` (Mock dan Gemini).
-- [ ] Endpoint indexing, status, proses ulang.
-- [ ] Ubah dan hapus buku.
-- [ ] Halaman Katalog dan Detail Buku.
+- [x] CRUD kategori.
+- [x] FileUploader + `POST /api/v1/catalog/upload`.
+- [x] Ekstraksi PDF/EPUB dan chunking + unit test.
+- [x] `lib/ai/` (Mock dan Gemini).
+- [x] Endpoint indexing, status, proses ulang.
+- [x] Ubah dan hapus buku.
+- [x] Halaman Katalog dan Detail Buku.
 - **Selesai jika:** buku yang diunggah tampil di katalog dan berstatus "Siap dicari" atau "Hanya metadata".
 
 ---

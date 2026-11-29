@@ -1,5 +1,6 @@
 import { Suspense } from "react"
 import { redirect } from "next/navigation"
+import { connection } from "next/server"
 import { getCurrentUser } from "@/lib/auth/require-role"
 import { AppShell } from "@/components/shared/app-shell"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -9,6 +10,7 @@ async function AuthenticatedLayout({
 }: {
   children: React.ReactNode
 }) {
+  await connection()
   const user = await getCurrentUser()
   if (!user) {
     redirect("/login")

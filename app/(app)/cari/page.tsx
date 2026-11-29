@@ -1,13 +1,17 @@
+import { Suspense } from "react"
 import type { Metadata } from "next"
 import { redirect } from "next/navigation"
+import { connection } from "next/server"
 import { getCurrentUser, getRoleHomePath } from "@/lib/auth/require-role"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Skeleton } from "@/components/ui/skeleton"
 
 export const metadata: Metadata = {
   title: "Cari Buku",
 }
 
-export default async function CariPage() {
+async function CariContent() {
+  await connection()
   const user = await getCurrentUser()
   if (!user) redirect("/login")
   if (user.role !== "anggota" && user.role !== "administrator") {
@@ -29,5 +33,13 @@ export default async function CariPage() {
         </CardContent>
       </Card>
     </div>
+  )
+}
+
+export default function CariPage() {
+  return (
+    <Suspense fallback={<Skeleton className="h-48 w-full rounded-xl" />}>
+      <CariContent />
+    </Suspense>
   )
 }

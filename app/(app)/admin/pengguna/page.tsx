@@ -1,13 +1,17 @@
+import { Suspense } from "react"
 import type { Metadata } from "next"
 import { redirect } from "next/navigation"
+import { connection } from "next/server"
 import { getCurrentUser, getRoleHomePath } from "@/lib/auth/require-role"
 import { UsersManager } from "@/components/admin/users-manager"
+import { Skeleton } from "@/components/ui/skeleton"
 
 export const metadata: Metadata = {
   title: "Manajemen Pengguna",
 }
 
-export default async function AdminPenggunaPage() {
+async function AdminPenggunaContent() {
+  await connection()
   const user = await getCurrentUser()
   if (!user) {
     redirect("/login")
@@ -30,5 +34,20 @@ export default async function AdminPenggunaPage() {
 
       <UsersManager currentUserId={user.id} />
     </div>
+  )
+}
+
+export default function AdminPenggunaPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex flex-col gap-4">
+          <Skeleton className="h-8 w-56" />
+          <Skeleton className="h-64 w-full rounded-xl" />
+        </div>
+      }
+    >
+      <AdminPenggunaContent />
+    </Suspense>
   )
 }

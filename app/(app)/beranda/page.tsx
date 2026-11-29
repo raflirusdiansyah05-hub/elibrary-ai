@@ -1,13 +1,17 @@
+import { Suspense } from "react"
 import type { Metadata } from "next"
 import { redirect } from "next/navigation"
+import { connection } from "next/server"
 import { getCurrentUser, getRoleHomePath } from "@/lib/auth/require-role"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Skeleton } from "@/components/ui/skeleton"
 
 export const metadata: Metadata = {
   title: "Beranda",
 }
 
-export default async function BerandaPage() {
+async function BerandaContent() {
+  await connection()
   const user = await getCurrentUser()
   if (!user) redirect("/login")
   if (user.role !== "anggota") redirect(getRoleHomePath(user.role))
@@ -35,5 +39,13 @@ export default async function BerandaPage() {
         </CardContent>
       </Card>
     </div>
+  )
+}
+
+export default function BerandaPage() {
+  return (
+    <Suspense fallback={<Skeleton className="h-48 w-full rounded-xl" />}>
+      <BerandaContent />
+    </Suspense>
   )
 }
