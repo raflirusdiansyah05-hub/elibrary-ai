@@ -50,11 +50,11 @@
 ---
 
 ## Fase 4 — Pencarian Semantik & Rekomendasi
-- [ ] `POST /api/v1/ai/semantic-search` + fallback kata kunci.
-- [ ] Halaman Pencarian dan Beranda.
-- [ ] `GET /api/v1/ai/recommendations`.
-- [ ] Siapkan koleksi demo berlisensi terbuka, indexing dengan Gemini.
-- [ ] Jalankan evaluasi 20 kueri, kalibrasi threshold.
+- [x] `POST /api/v1/ai/semantic-search` + fallback kata kunci.
+- [x] Halaman Pencarian dan Beranda.
+- [x] `GET /api/v1/ai/recommendations`.
+- [ ] Siapkan koleksi demo berlisensi terbuka, indexing dengan Gemini. *(Menunggu unggah koleksi demo & `GEMINI_API_KEY`)*
+- [ ] Jalankan evaluasi 20 kueri, kalibrasi threshold. *(Menunggu koleksi demo terindeks)*
 - **Selesai jika:** target relevansi di `prd.md` Bagian 2.2 terukur dan hasilnya tercatat.
 
 ---
